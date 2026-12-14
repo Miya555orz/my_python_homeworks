@@ -1,14 +1,31 @@
 # Python Programming Course Projects — SZU (Miya Zheng / 郑心而, 2025300053)
 
-This repository archives my coursework projects for **Python Programming** (School of Artificial Intelligence, Shenzhen University, Instructor: Prof. Chao Fan / 樊超).
+This repository archives all four coursework projects for **Python Programming** (School of Artificial Intelligence, Shenzhen University, Instructor: Prof. Chao Fan / 樊超).
 
 ## Archived Projects
 
 | Archive | Project | Description |
 | :--- | :--- | :--- |
 | [`project1-numpy-homework.zip`](project1-numpy-homework.zip) | **Project 1 · NumPy Image Encoder** | Pure-NumPy Vision Transformer image encoder, verification script, and report. |
-| [`project2-visualization.zip`](project2-visualization.zip) | **Project 2 · Iris Classifier Visualization** | 2D decision regions & probability maps, 3D linear decision plane, 3D volumetric probabilities, and Task #4 extensions (3D plane+volume+slice & saved-state replay GIF). |
+| [`project2-visualization.zip`](project2-visualization.zip) | **Project 2 · Iris Classifier Visualization** | 2D decision regions & probability maps, 3D linear decision plane, 3D volumetric probabilities, and Task #4 extensions. |
+| [`project3-django-blog.zip`](project3-django-blog.zip) | **Project 3 · Personal Blog (Django)** | Full-stack Django `Blog` (`blogs` app, `BlogPost` model, New/Edit forms, HTTP 403 ownership guard), migrated CNBlogs Silence dark/light theme + 4-platform contribution heatmap + 8 real CNBlogs posts, automated access-control tests (4/4 pass), and SZU Overleaf report. |
 | [`project4-multimodal-retrieval.zip`](project4-multimodal-retrieval.zip) | **Final Project · Multimodal Image-Text Retrieval** | Offline NumPy OpenCLIP dual-tower retrieval (45 NumPy exercises), SHA-256 atomic NPZ gallery index, FastAPI bidirectional web app with heuristic low-confidence alert & stage latency telemetry, Matplotlib score chart, and SZU Overleaf report. |
+
+---
+
+## Reproducing Project 3 (`project3-django-blog.zip`)
+
+```bash
+unzip project3-django-blog.zip
+cd project3-django-blog
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_miya_blog
+python manage.py test blogs -v 2
+python manage.py runserver 127.0.0.1:8000
+```
+
+- Demo accounts seeded by `seed_miya_blog`: `miya` / `MiyaBlog2026!` (superuser / post owner) and `kai` / `KaiDemo2026!` (second user — receives HTTP 403 when attempting to edit `miya`'s posts).
 
 ---
 
@@ -38,6 +55,3 @@ python -B evaluate.py
 python -B generate_report_figures.py
 python -B -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
-
-- **Teacher FP32 parity**: exact BPE tokens, max abs error `4.13e-7` (image) / `2.76e-7` (text), symmetric CLIP loss `1.2922e-5`, **10/10** curated retrieval cases.
-- **Self-curated CC0 gallery (7 photos)**: **7/7** short-text R@1, **7/7** perturbed-image R@1; heuristic low-confidence alert flags 3/3 OOD negatives with 0/14 false alerts on the 17 evaluated report queries.
