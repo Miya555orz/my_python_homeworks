@@ -1,0 +1,40 @@
+{% extends "blogs/base.html" %}
+{% block title %}{{ post.title }} · Miya555{% endblock %}
+
+{% block content %}
+<div class="miya-single-col">
+  <p style="margin-bottom: 14px;">
+    <a href="{% url 'blogs:index' %}">← 返回文章列表 (Back to all posts)</a>
+  </p>
+
+  <article class="article-card">
+    <header class="article-header">
+      <h1>{{ post.title }}</h1>
+      <div class="post-meta">
+        <div>
+          <span class="badge">{{ post.category }}</span>
+          <span>发布时间：{{ post.date_added|date:"Y-m-d H:i" }}</span>
+          &nbsp;·&nbsp;
+          <span>作者：<strong>{{ post.owner.username }}</strong></span>
+        </div>
+        {% if post.source_url %}
+          <a class="read-more" href="{{ post.source_url }}" target="_blank" rel="noopener noreferrer">博客园原文 ↗</a>
+        {% endif %}
+      </div>
+    </header>
+
+    <div class="article-body">{{ post.text }}</div>
+
+    <div class="article-actions">
+      <a class="btn" href="{% url 'blogs:index' %}">← 返回首页</a>
+      {% if is_owner %}
+        <a class="btn btn-primary" href="{% url 'blogs:edit_post' post.id %}">编辑文章 (Edit Post)</a>
+      {% elif user.is_authenticated %}
+        <span class="badge">当前账号 {{ user.username }} 非本文作者（仅作者 {{ post.owner.username }} 可编辑）</span>
+      {% else %}
+        <a class="btn" href="{% url 'blogs:login' %}?next={% url 'blogs:edit_post' post.id %}">登录后编辑</a>
+      {% endif %}
+    </div>
+  </article>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% load static %}
+<!doctype html>
+<html lang="zh-CN" mode="dark" theme="a">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Miya555 · 个人博客{% endblock %}</title>
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/146685203?v=4&s=64">
+  <link rel="stylesheet" href="{% static 'blogs/style.css' %}?v=4">
+  <script src="{% static 'blogs/miya_heatmap.js' %}?v=4" defer></script>
+</head>
+<body>
+  <header id="header">
+    <div id="blogTitle">
+      <h1><a href="{% url 'blogs:index' %}">Miya555</a></h1>
+    </div>
+    <nav aria-label="主导航">
+      <ul id="navList">
+        <li><a href="{% url 'blogs:index' %}" class="{% if request.resolver_match.url_name == 'index' %}active-nav{% endif %}">首页 Home</a></li>
+        <li><a href="{% url 'blogs:about' %}" class="{% if request.resolver_match.url_name == 'about' %}active-nav{% endif %}">关于 About</a></li>
+        <li><a href="{% url 'blogs:new_post' %}" class="nav-cta">+ 写文章 New Post</a></li>
+        {% if user.is_authenticated %}
+          <li><span class="nav-user-pill">已登录：{{ user.username }}</span></li>
+          <li>
+            <form method="post" action="{% url 'blogs:logout' %}">
+              {% csrf_token %}
+              <button type="submit">退出 Logout</button>
+            </form>
+          </li>
+        {% else %}
+          <li><a href="{% url 'blogs:login' %}" class="{% if request.resolver_match.url_name == 'login' %}active-nav{% endif %}">登录 Sign in</a></li>
+          <li><a href="{% url 'blogs:register' %}" class="{% if request.resolver_match.url_name == 'register' %}active-nav{% endif %}">注册 Register</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    {% if messages %}
+      <ul class="flash-list">
+        {% for message in messages %}
+          <li class="flash-item">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer id="footer">
+    Miya Zheng (郑心而 · 2025300053) · Django Personal Blog · Migrated from CNBlogs Silence Theme
+  </footer>
+
+  <!-- Silence dark/light & 10-theme switcher matching Miya555's CNBlogs -->
+  <div class="miya-preview-theme" aria-label="主题设置">
+    <button id="miya-mode-toggle" type="button">切换日间模式</button>
+    <select id="miya-theme-select" aria-label="主题配色">
+      <option value="a">晴蓝</option>
+      <option value="b">樱粉</option>
+      <option value="c">薄荷</option>
+      <option value="d">灰蓝</option>
+      <option value="e">靛蓝</option>
+      <option value="f">暖橙</option>
+      <option value="g">珊瑚</option>
+      <option value="h">青绿</option>
+      <option value="i">浅紫</option>
+      <option value="j">咖啡</option>
+    </select>
+  </div>
+</body>
+</html>

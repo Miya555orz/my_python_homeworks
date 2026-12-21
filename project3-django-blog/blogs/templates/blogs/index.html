@@ -1,0 +1,142 @@
+{% extends "blogs/base.html" %}
+{% block title %}Miya Zheng 的博客 · Django Blog{% endblock %}
+
+{% block content %}
+<div class="miya-layout">
+  <!-- Left Sidebar: Exact Miya555 CNBlogs Profile + Categories + 4-Platform Heatmap + Social -->
+  <aside id="miya-home" aria-label="作者信息与技术积累">
+    <section class="miya-profile">
+      <a class="miya-avatar-link miya-cat-frame" href="https://github.com/Miya555orz" target="_blank" rel="noopener noreferrer" aria-label="访问 Miya555 的 GitHub">
+        <svg class="miya-cat-ears" viewBox="0 0 176 176" aria-hidden="true">
+          <!-- Cute minimalist line-art cat ears + subtle ring + tiny whiskers -->
+          <path class="cat-ear-outer" d="M 33 60 L 24 18 Q 23 12 29 15 L 66 36" />
+          <path class="cat-ear-inner" d="M 36 50 L 31 25 L 55 38" />
+          <path class="cat-ear-outer" d="M 143 60 L 152 18 Q 153 12 147 15 L 110 36" />
+          <path class="cat-ear-inner" d="M 140 50 L 145 25 L 121 38" />
+          <circle class="cat-ring" cx="88" cy="96" r="71" />
+          <path class="cat-whisker" d="M 14 94 L 2 91 M 15 104 L 3 107" />
+          <path class="cat-whisker" d="M 162 94 L 174 91 M 161 104 L 173 107" />
+        </svg>
+        <img class="miya-avatar" src="https://avatars.githubusercontent.com/u/146685203?v=4" width="136" height="136" alt="Miya555 头像" referrerpolicy="no-referrer">
+      </a>
+      <h2>Miya555</h2>
+      <p class="miya-profile-handle">Miya555orz · she/her</p>
+      <p class="miya-profile-bio">
+        AI student building robots with circuits,<br>
+        code and control. One little step at a time ฅ^•ﻌ•^ฅ
+      </p>
+      <p class="miya-profile-school">Artificial Intelligence · Shenzhen University</p>
+    </section>
+
+    <section class="miya-panel">
+      <h2>文章分类</h2>
+      <div class="miya-categories">
+        <a href="{% url 'blogs:index' %}" class="{% if not active_category %}active-cat{% endif %}">
+          <span>全部文章</span><span>{{ total_posts }}</span>
+        </a>
+        {% for cat_name, count in category_counts %}
+          <a href="{% url 'blogs:index' %}?category={{ cat_name|urlencode }}" class="{% if active_category == cat_name %}active-cat{% endif %}">
+            <span>{{ cat_name }}</span><span>{{ count }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="miya-panel">
+      <p class="miya-eyebrow">GITHUB × 博客园 × 洛谷 × CODEFORCES</p>
+      <h2>技术积累</h2>
+      <select id="miya-year" aria-label="年份">
+        <option value="2026">2026 · 大二</option>
+        <option value="2025">2025 · 大一</option>
+        <option value="2024">2024 · 高三</option>
+        <option value="2023">2023 · 高二</option>
+        <option value="2022">2022 · 高一</option>
+      </select>
+      <div class="miya-filters">
+        <button type="button" data-mode="all" aria-pressed="true">一起看</button>
+        <button type="button" data-mode="github" aria-pressed="false">GitHub</button>
+        <button type="button" data-mode="blog" aria-pressed="false">博客</button>
+        <button type="button" data-mode="luogu" aria-pressed="false">洛谷</button>
+        <button type="button" data-mode="codeforces" aria-pressed="false">CF</button>
+      </div>
+      <div class="miya-period"><span id="miya-range"></span></div>
+      <div id="miya-months"></div>
+      <div id="miya-calendar"></div>
+      <div class="miya-legend">
+        <span><i class="miya-green"></i>GitHub</span>
+        <span><i class="miya-purple"></i>博客</span>
+        <span><i class="miya-blue"></i>洛谷</span>
+        <span><i class="miya-orange"></i>CF</span>
+        <span><i class="miya-mixed"></i>多来源</span>
+      </div>
+      <div id="miya-day-detail"></div>
+    </section>
+
+    <nav class="miya-panel miya-social" aria-label="其他平台">
+      <a href="https://www.cnblogs.com/Miya555" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#2d8cf0"/>
+          <text x="20" y="25" text-anchor="middle" fill="white" font-size="11" font-weight="700">博客园</text>
+        </svg>
+        <span class="miya-social-copy">
+          <strong>博客园 CNBlogs</strong>
+          <small>原站迁移 · 70+ 技术笔记与游记</small>
+        </span>
+        <span>↗</span>
+      </a>
+      <a href="https://github.com/Miya555orz" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#24292f"/>
+          <text x="20" y="25" text-anchor="middle" fill="white" font-size="11" font-weight="700">GitHub</text>
+        </svg>
+        <span class="miya-social-copy">
+          <strong>GitHub · Miya555orz</strong>
+          <small>SZU AI · Python / Embedded / AI Infra</small>
+        </span>
+        <span>↗</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Right Main Column: Public Dated BlogPost Feed -->
+  <section aria-label="文章列表">
+    <div class="toolbar-row">
+      <h2>
+        {% if active_category %}{{ active_category }}{% else %}全部文章{% endif %}
+        <span class="badge">{{ posts|length }} 篇</span>
+      </h2>
+      <form class="search-form" method="get" action="{% url 'blogs:index' %}">
+        {% if active_category %}<input type="hidden" name="category" value="{{ active_category }}">{% endif %}
+        <input type="search" name="q" value="{{ search_query }}" placeholder="搜索标题或正文…">
+        <button type="submit">搜索</button>
+      </form>
+    </div>
+
+    {% for post in posts %}
+      <article class="post-item">
+        <h3 class="post-title">
+          <a href="{% url 'blogs:post_detail' post.id %}">{{ post.title }}</a>
+        </h3>
+        <p class="post-excerpt">{{ post.summary }}</p>
+        <div class="post-meta">
+          <div>
+            <span class="badge">{{ post.category }}</span>
+            <span>posted @ {{ post.date_added|date:"Y-m-d H:i" }} · author: <strong>{{ post.owner.username }}</strong></span>
+          </div>
+          <div>
+            <a class="read-more" href="{% url 'blogs:post_detail' post.id %}">阅读全文 »</a>
+            {% if user.is_authenticated and user.id == post.owner_id %}
+              &nbsp;·&nbsp;
+              <a class="read-more" href="{% url 'blogs:edit_post' post.id %}">编辑</a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+    {% empty %}
+      <div class="miya-panel">
+        <p>暂时没有匹配的文章。登录后点击右上角 <strong>+ 写文章</strong> 发布第一篇吧！</p>
+      </div>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

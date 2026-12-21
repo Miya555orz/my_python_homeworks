@@ -4,28 +4,27 @@ This repository archives all four coursework projects for **Python Programming**
 
 ## Archived Projects
 
-| Archive | Project | Description |
+| Archive / Folder | Project | Description |
 | :--- | :--- | :--- |
 | [`project1-numpy-homework.zip`](project1-numpy-homework.zip) | **Project 1 · NumPy Image Encoder** | Pure-NumPy Vision Transformer image encoder, verification script, and report. |
 | [`project2-visualization.zip`](project2-visualization.zip) | **Project 2 · Iris Classifier Visualization** | 2D decision regions & probability maps, 3D linear decision plane, 3D volumetric probabilities, and Task #4 extensions. |
-| [`project3-django-blog.zip`](project3-django-blog.zip) | **Project 3 · Personal Blog (Django)** | Full-stack Django `Blog` (`blogs` app, `BlogPost` model, New/Edit forms, HTTP 403 ownership guard), migrated CNBlogs Silence dark/light theme + 4-platform contribution heatmap + 8 real CNBlogs posts, automated access-control tests (4/4 pass), and SZU Overleaf report. |
+| [`project3-django-blog/`](project3-django-blog/) · [`project3-django-blog.zip`](project3-django-blog.zip) | **Project 3 · Personal Blog (Django)** | Full-stack Django `Blog` (`blogs` app, `BlogPost` model, separate New/Edit forms, HTTP 403 ownership guard), migrated CNBlogs Silence dark/light theme, cat-ear SVG avatar frame, full **2022–2026** 4-platform contribution heatmap, 8 full-text CNBlogs articles, automated access-control tests (4/4 pass), and SZU Overleaf report. *(Direct browsable folder + downloadable zip.)* |
 | [`project4-multimodal-retrieval.zip`](project4-multimodal-retrieval.zip) | **Final Project · Multimodal Image-Text Retrieval** | Offline NumPy OpenCLIP dual-tower retrieval (45 NumPy exercises), SHA-256 atomic NPZ gallery index, FastAPI bidirectional web app with heuristic low-confidence alert & stage latency telemetry, Matplotlib score chart, and SZU Overleaf report. |
 
 ---
 
-## Reproducing Project 3 (`project3-django-blog.zip`)
+## Reproducing Project 3 (`project3-django-blog/`)
 
 ```bash
-unzip project3-django-blog.zip
 cd project3-django-blog
 python -m pip install -r requirements.txt
 python manage.py migrate
-python manage.py seed_miya_blog
-python manage.py test blogs -v 2
+python manage.py seed_miya_blog      # loads all 8 full-text CNBlogs articles from blogs/data/cnblogs_full.json
+python manage.py test blogs -v 2     # verifies all 4 access-control rules (4/4 PASS)
 python manage.py runserver 127.0.0.1:8000
 ```
 
-- Demo accounts seeded by `seed_miya_blog`: `miya` / `MiyaBlog2026!` (superuser / post owner) and `kai` / `KaiDemo2026!` (second user — receives HTTP 403 when attempting to edit `miya`'s posts).
+- Demo accounts created by `seed_miya_blog`: `miya` / `MiyaBlog2026!` (superuser / post owner) and `kai` / `KaiDemo2026!` (second user — receives **HTTP 403 Forbidden** when attempting to edit `miya`'s posts).
 
 ---
 

@@ -1,0 +1,31 @@
+{% extends "blogs/base.html" %}
+{% block title %}编辑：{{ post.title }} · Miya555{% endblock %}
+
+{% block content %}
+<div class="miya-single-col">
+  <div class="form-card">
+    <h1>编辑文章 (Edit Post)</h1>
+    <p class="form-subtitle">
+      正在编辑文章 #{{ post.id }} · 原作者：<strong>{{ post.owner.username }}</strong> · 原发布时间：{{ post.date_added|date:"Y-m-d H:i" }}
+    </p>
+
+    {% if form.errors %}
+      <div class="form-errors">{{ form.errors }}</div>
+    {% endif %}
+
+    <form method="post" action="{% url 'blogs:edit_post' post.id %}">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-group">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+        </div>
+      {% endfor %}
+      <div style="display:flex; gap:10px;">
+        <button type="submit" class="btn btn-primary">保存修改 (Save Changes)</button>
+        <a href="{% url 'blogs:post_detail' post.id %}" class="btn">返回文章</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

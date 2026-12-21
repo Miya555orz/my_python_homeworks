@@ -1,0 +1,32 @@
+{% extends "blogs/base.html" %}
+{% block title %}登录 · Miya555{% endblock %}
+
+{% block content %}
+<div class="miya-single-col" style="max-width:460px;">
+  <div class="form-card">
+    <h1>登录账号 (Sign In)</h1>
+    <p class="form-subtitle">登录后可发布新文章或编辑属于你的文章。游客无需登录即可浏览全部文章。</p>
+
+    {% if form.errors %}
+      <div class="form-errors">用户名或密码不正确，请重试。</div>
+    {% endif %}
+
+    <form method="post" action="{% url 'blogs:login' %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <div class="form-group">
+        <label for="id_username">用户名 (Username)</label>
+        {{ form.username }}
+      </div>
+      <div class="form-group">
+        <label for="id_password">密码 (Password)</label>
+        {{ form.password }}
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button type="submit" class="btn btn-primary">登录 (Sign In)</button>
+        <a href="{% url 'blogs:register' %}" class="btn">注册新账号</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

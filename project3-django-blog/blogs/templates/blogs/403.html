@@ -1,0 +1,20 @@
+{% extends "blogs/base.html" %}
+{% block title %}403 拒绝访问 · Miya555{% endblock %}
+
+{% block content %}
+<div class="miya-single-col" style="max-width:640px;">
+  <div class="error-card">
+    <h1>403 Forbidden · 无权修改他人文章</h1>
+    <p>
+      当前登录账号 <strong>{{ user.username }}</strong> 无权编辑文章《<strong>{{ post.title }}</strong>》。
+    </p>
+    <p>
+      权限校验规则：该文章的作者（<code>owner</code>）为 <strong>{{ post.owner.username }}</strong>，后端视图在处理表单前已校验 <code>post.owner != request.user</code> 并拒绝本次修改请求。
+    </p>
+    <div style="margin-top:18px; display:flex; gap:10px;">
+      <a class="btn btn-primary" href="{% url 'blogs:post_detail' post.id %}">返回文章阅读页</a>
+      <a class="btn" href="{% url 'blogs:index' %}">返回首页</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

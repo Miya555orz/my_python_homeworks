@@ -1,0 +1,257 @@
+% ============================================================
+%  深圳大学实验报告模板（SZU Experiment Report Template）
+%  Project 3: Build a Personal Blog (Django)
+%  Compile with XeLaTeX on Overleaf
+% ============================================================
+
+\documentclass[a4paper,10pt]{article}
+
+% ----------------------------
+% 中文与字体支持
+% ----------------------------
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}
+
+% ----------------------------
+% 页面设置与常用宏包
+% ----------------------------
+\usepackage{geometry}
+\geometry{left=0.68in, right=0.68in, top=0.62in, bottom=0.62in}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!65!black]{hyperref}
+
+% Compact section & float spacing for a clean 3-body-page layout (< 5 pages)
+\titlespacing*{\section}{0pt}{7pt plus 2pt minus 1pt}{3pt plus 1pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\captionsetup{font=small, skip=3pt}
+\captionsetup[sub]{font=footnotesize, skip=2pt}
+\setlist{nosep, leftmargin=1.4em}
+
+\definecolor{myred}{HTML}{B91C1C}
+
+\fancyhf{}
+\fancyhead[C]{}
+\fancyhead[R]{}
+
+% ============================================================
+%                      文档开始
+% ============================================================
+\begin{document}
+
+% ============================================================
+% 封面页（不计入正文页数）
+% ============================================================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    \Huge{\textbf{深 \ 圳 \ 大 \ 学 \ 实 \ 验 \ 报 \ 告}}\\[1.5cm]
+
+    {\Large\textbf{课程名称}\quad\underline{\makebox[8cm][c]{Python程序设计}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{项目名称}}
+    \underline{\makebox[8cm][c]{Project 3: Personal Blog (Django)}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{学 \quad \quad 院}}
+    \underline{\makebox[8cm][c]{人工智能学院}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{专 \quad \quad 业}}
+    \underline{\makebox[8cm][c]{人工智能}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{指导教师}}
+    \underline{\makebox[8cm][c]{樊超}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{报 \quad 告 \quad 人}}
+    \underline{\makebox[3cm][c]{郑心而}}
+    \hspace{0.5cm}
+    \textbf{学号}
+    \underline{\makebox[3cm][c]{2025300053}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{实验时间}}
+    \underline{\makebox[8cm][c]{2026年12月}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{提交时间}}
+    \underline{\makebox[8cm][c]{2026年12月}}}\\[1.5cm]
+
+    \vfill
+    \Large{\textbf{教务处制}}
+\end{titlepage}
+
+\newpage
+\setcounter{page}{1}
+
+% ============================================================
+% 正文部分（严格 3 页正文，满足 < 5 pages 要求）
+% ============================================================
+
+\section{Objectives}
+This project builds a dynamic personal blog in Django (\texttt{Blog} project, \texttt{blogs} app) where visitors meet the author and read every article publicly without signing in, while strict authentication and per-post ownership checks protect publishing and editing. To make the site authentic, I migrated the visual identity (Silence dark/light theme, 10 accent palettes, minimalist line-art cat-ear SVG avatar frame, and full 2022--2026 4-platform contribution heatmap) together with 8 full-text technical articles from my CNBlogs archive (\url{https://www.cnblogs.com/Miya555}). Source code and local run instructions: \url{https://github.com/Miya555orz/my_python_homeworks}.
+
+\section{Overview}
+The application follows Django's Model--Template--View (MTV) architecture backed by SQLite (\texttt{db.sqlite3}). Each article is persisted as a \texttt{BlogPost} record linked via a foreign key to Django's built-in \texttt{User} model. Public routes (\texttt{/}, \texttt{/about/}, \texttt{/posts/<id>/}) require no sign-in, while write routes (\texttt{/new\_post/}, \texttt{/edit\_post/<id>/}) require authentication and verify post ownership before processing any form input.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\linewidth]{figs/fig1_django_arch.png}
+    \caption{System architecture of the Django Personal Blog. Django's built-in core (auth, admin, CSRF, SQLite) is shown in slate; \textcolor{myred}{\textbf{my implemented MTV modules, ownership guard, CNBlogs Silence UI, full-text migration script, and test suite are highlighted in RED}}.}
+    \label{fig:arch}
+\end{figure}
+
+\section{Implementations}
+As highlighted in \textcolor{myred}{\textbf{red}} in Figure~\ref{fig:arch}, all application logic, templates, static assets, and tests were implemented inside \texttt{blogs/}:
+\begin{enumerate}
+    \item \textbf{\textcolor{myred}{Data Model \& Admin (\texttt{models.py}, \texttt{admin.py}):}} Defined \texttt{BlogPost} with the four required fields: \texttt{title} (\texttt{CharField(200)}), \texttt{text} (\texttt{TextField}), \texttt{date\_added} (\texttt{DateTimeField}, ordered newest-first), and \texttt{owner} (foreign key to \texttt{User}, \texttt{on\_delete=CASCADE}), plus \texttt{category} and \texttt{source\_url}. Registered \texttt{BlogPostAdmin} at \texttt{/admin/}.
+    \item \textbf{\textcolor{myred}{Two Separate Forms \& Ownership Guard (\texttt{forms.py}, \texttt{views.py}):}} Shared \texttt{BlogPostForm} across two separate views: \texttt{new\_post} (\texttt{@login\_required}) sets \texttt{post.owner = request.user} on save; \texttt{edit\_post} (\texttt{@login\_required}) loads the record and checks \texttt{post.owner\_id != request.user.id} \textit{before} touching \texttt{request.POST}, returning a custom \texttt{403.html} page with status \textbf{HTTP 403 Forbidden}.
+    \item \textbf{\textcolor{myred}{Migrated CNBlogs Silence UI (\texttt{templates/}, \texttt{static/}):}} Built 9 responsive templates extending \texttt{base.html} with dark/light mode, 10 accent themes, category and keyword filtering, a line-art cat-ear SVG avatar frame synced to the theme color, and a 2022--2026 interactive 4-platform (\textit{GitHub $\times$ CNBlogs $\times$ Luogu $\times$ Codeforces}) contribution heatmap.
+    \item \textbf{\textcolor{myred}{Full-Text Migration \& Automated Tests (\texttt{seed\_miya\_blog.py}, \texttt{tests.py}):}} A single command seeds superuser \texttt{miya}, second user \texttt{kai}, and all 8 full-text CNBlogs articles directly from \texttt{blogs/data/cnblogs\_full.json} (idempotent, preserving original dates). Four \texttt{TestCase} tests verify all Slide~4 access rules automatically.
+\end{enumerate}
+
+\newpage
+\section{Results}
+Running \texttt{python manage.py check} reports zero issues, \texttt{python manage.py seed\_miya\_blog} idempotently loads all 8 full-text CNBlogs articles, and \texttt{python manage.py test blogs -v 2} passes \textbf{4/4} automated tests (Table~\ref{tab:rules}).
+
+\begin{table}[H]
+\centering
+\caption{Verification matrix for the four Slide~4 access-control rules across automated Django tests and live browser sessions.}
+\label{tab:rules}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Actor / Session} & \textbf{Action Tested} & \textbf{Expected Rule (Slide 4)} & \textbf{Observed Result (Test \& Live Browser)} \\
+\midrule
+Guest (signed out) & Open \texttt{/} and \texttt{/posts/<id>/} & All posts publicly readable & \textbf{HTTP 200} · 9 dated posts + full text visible (Fig.~\ref{fig:home}a--b) \\
+Guest (signed out) & Open \texttt{/new\_post/} or \texttt{/edit\_post/1/} & Sign-in required & \textbf{HTTP 302} $\to$ \texttt{/accounts/login/?next=/new\_post/} (Fig.~\ref{fig:access}a) \\
+Author (\texttt{miya}) & Publish post \#9, edit title, reload & Same post persists new title & \textbf{HTTP 302 $\to$ 200} · Updated \& persisted (\texttt{owner=miya}, Fig.~\ref{fig:access}b--c) \\
+Other user (\texttt{kai}) & GET/POST \texttt{/edit\_post/9/} & Change refused & \textbf{HTTP 403 Forbidden} · Refusal card shown; DB unchanged (Fig.~\ref{fig:access}d) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.90\linewidth}
+        \includegraphics[width=\linewidth]{figs/fig2_homepage_guest.png}
+        \caption{Top view (Guest): Silence dark theme, line-art cat-ear SVG avatar frame, category counts, and newest-first dated posts.}
+    \end{subfigure}
+
+    \vspace{6pt}
+    \begin{subfigure}[b]{0.90\linewidth}
+        \includegraphics[width=\linewidth]{figs/fig2b_homepage_heatmap.png}
+        \caption{Scrolled view (Guest): full 2022--2026 (\texttt{高一--大二}) 4-platform contribution heatmap aligned Sunday--Saturday to match GitHub.}
+    \end{subfigure}
+    \caption{Public homepage verification on \texttt{http://127.0.0.1:8000/} showing author introduction, dated full-text posts, and migrated CNBlogs visual identity.}
+    \label{fig:home}
+\end{figure}
+
+\newpage
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.488\linewidth}
+        \includegraphics[width=\linewidth]{figs/fig3_guest_login.png}
+        \caption{Guest clicking ``+ New Post'' is redirected to \texttt{/accounts/login/?next=/new\_post/}.}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.488\linewidth}
+        \includegraphics[width=\linewidth]{figs/fig3b_author_edit_form.png}
+        \caption{Author \texttt{miya} opens the separate \texttt{Edit Post} form (\texttt{/edit\_post/9/}) pre-loaded with existing data.}
+    \end{subfigure}
+
+    \vspace{7pt}
+    \begin{subfigure}[b]{0.488\linewidth}
+        \includegraphics[width=\linewidth]{figs/fig4_author_edit.png}
+        \caption{Saved post \#9 detail page reloaded: updated title and \texttt{owner: miya} persist in SQLite.}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.488\linewidth}
+        \includegraphics[width=\linewidth]{figs/fig5_other_403.png}
+        \caption{Different account \texttt{kai} visiting \texttt{/edit\_post/9/} receives \textbf{HTTP 403 Forbidden}.}
+    \end{subfigure}
+    \caption{End-to-end access-control verification screenshots across guest, author (\texttt{miya}), and non-owner (\texttt{kai}) sessions.}
+    \label{fig:access}
+\end{figure}
+
+\section{Discussion}
+
+\textbf{1. Server-Side Ownership Enforcement vs.\ UI Hiding.} Hiding the ``Edit Post'' button in \texttt{post\_detail.html} for non-owners improves UX, but never guarantees security because another signed-in user (\texttt{kai}) can visit \texttt{/edit\_post/9/} directly or craft a \texttt{POST} request. Checking \texttt{post.owner\_id != request.user.id} inside \texttt{edit\_post()} \textit{before} instantiating or saving \texttt{BlogPostForm} ensures both \texttt{GET} and \texttt{POST} requests from non-owners are refused with HTTP~403 and zero database changes.
+
+\textbf{2. Reproducible Full-Text Migration.} Using \texttt{default=timezone.now} on \texttt{date\_added} (instead of \texttt{auto\_now\_add=True}) keeps automatic timestamping for new posts while preserving original publication dates for migrated CNBlogs articles. Shipping the fetched article bodies in \texttt{blogs/data/cnblogs\_full.json} and reading them directly inside \texttt{seed\_miya\_blog.py} guarantees anyone cloning the repository reproduces all 8 full-text articles (882--8,925 chars each) offline in one command.
+
+\textbf{3. Authentic UI Details and Future Work.} Porting Silence's CSS variables enabled instant dark/light toggling and 10 accent palettes that automatically recolor the custom line-art cat-ear SVG frame. Future improvements include moving the fixed bottom-right theme switcher into the top header on shorter viewports so it never floats over scrolled excerpts, adding Markdown/LaTeX rendering for code and equations, and supporting image uploads via \texttt{ImageField}.
+
+\textbf{4. Verification Summary.} Both the automated test suite (\texttt{4/4 PASS}) and live browser walkthrough confirm every assignment requirement on Slides~1--5: public reading, admin superuser, separate New/Edit forms, persistent ownership, cross-user refusal, clean README, and browsable source code on GitHub.
+
+\newgeometry{left=1in, right=1in, top=1in, bottom=1in}
+
+% ============================================================
+% 批阅与成绩评定页（不计入正文页数，恢复 1in 边距精准对齐黑框）
+% ============================================================
+
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[thick]
+    ($(current page.north west)+(2cm,-3cm)$)
+    rectangle
+    ($(current page.south east)+(-2cm,3.5cm)$);
+\end{tikzpicture}
+
+\vspace{1cm}
+
+\noindent \textbf{指导教师批阅意见：}
+\vspace{6cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent \textbf{成绩评定：}
+\vspace{2cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent
+\hfill
+\textbf{指导教师签字：}\quad\quad\quad\quad\quad\\[0.5cm]
+
+\hfill
+\textbf{年}\quad\quad
+\textbf{月}\quad\quad
+\textbf{日}\quad
+
+\vspace{1cm}
+
+\noindent \textbf{备注：}
+
+\begin{tikzpicture}[remember picture, overlay]
+  \node[
+    anchor=north west,
+    inner sep=0pt,
+    text width=\dimexpr\paperwidth-4cm\relax
+  ] at ($(current page.south west)+(2cm,3.1cm)$) {
+    \begin{minipage}{\dimexpr\paperwidth-4cm\relax}
+      \small
+      \noindent
+      \textbf{注：}\;1、报告内的项目或内容设置，可根据实际情况加以调整和补充。\\[0.2cm]
+      \phantom{\textbf{注：}\;}2、教师批改学生实验报告时间应在学生提交实验报告时间后 10 日内。
+    \end{minipage}
+  };
+\end{tikzpicture}
+
+% ============================================================
+%                      文档结束
+% ============================================================
+\end{document}

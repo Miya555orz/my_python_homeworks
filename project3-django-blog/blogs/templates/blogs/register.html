@@ -1,0 +1,27 @@
+{% extends "blogs/base.html" %}
+{% block title %}注册 · Miya555{% endblock %}
+
+{% block content %}
+<div class="miya-single-col" style="max-width:500px;">
+  <div class="form-card">
+    <h1>注册新账号 (Register)</h1>
+    <p class="form-subtitle">创建自己的作者账号以发布和管理文章。</p>
+
+    {% if form.errors %}
+      <div class="form-errors">{{ form.errors }}</div>
+    {% endif %}
+
+    <form method="post" action="{% url 'blogs:register' %}">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-group">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<small style="color:var(--miya-muted); display:block; margin-top:4px;">{{ field.help_text|safe }}</small>{% endif %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-primary">注册并登录</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
