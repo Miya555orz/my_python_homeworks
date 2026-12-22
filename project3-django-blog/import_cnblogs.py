@@ -1,8 +1,16 @@
-"""Fetch full article bodies from Miya555's public CNBlogs posts and sync into Django DB.
+# *************************************************************************
+# 文件名称: import_cnblogs.py
+# 作者: 郑心而 (2025300053)
+# 版本: 1.1
+# 日期: 2026-12-22
+# 功能描述: 抓取博客园 Miya555 公开博文正文并同步写入 Django 数据库与 JSON。
+# 运行方式: python import_cnblogs.py
+# 修改记录:
+#   2026-12-14 郑心而 1.0 完成博文正文抓取与入库脚本
+#   2026-12-22 郑心而 1.1 按《软件编程规范总则》补充标准中文文件头
+# *************************************************************************
 
-Run:
-    python import_cnblogs.py
-"""
+"""抓取 Miya555 公开博客园文章正文并同步到 Django 数据库。"""
 
 import os
 import sys

@@ -1,16 +1,20 @@
-"""
-WSGI config for Blog project.
-
-It exposes the WSGI callable as a module-level variable named ``application``.
-
-For more information on this file, see
-https://docs.djangoproject.com/en/5.2/howto/deployment/wsgi/
-"""
+# *************************************************************************
+# 文件名称: wsgi.py
+# 作者: 郑心而 (2025300053)
+# 版本: 1.1
+# 日期: 2026-12-22
+# 功能描述: Django 项目的 WSGI 部署入口，对外暴露 application 可调用对象。
+# 修改记录:
+#   2026-12-14 郑心而 1.0 项目初始化生成
+#   2026-12-22 郑心而 1.1 按《软件编程规范总则》补充中文注释
+# *************************************************************************
 
 import os
 
 from django.core.wsgi import get_wsgi_application
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'Blog.settings')
+# 指定 Django 默认配置文件模块
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "Blog.settings")
 
+# 构建供 WSGI 服务器调用的应用实例
 application = get_wsgi_application()

@@ -1,9 +1,21 @@
-"""Root URL configuration for the Django ``Blog`` project."""
+# *************************************************************************
+# 文件名称: urls.py (项目根路由)
+# 作者: 郑心而 (2025300053)
+# 版本: 1.1
+# 日期: 2026-12-22
+# 功能描述: 配置 Django 项目的根 URL 分发规则，挂载后台与 blogs 应用路由。
+# 修改记录:
+#   2026-12-14 郑心而 1.0 配置根路由
+#   2026-12-22 郑心而 1.1 按《软件编程规范总则》补充中文注释
+# *************************************************************************
 
 from django.contrib import admin
 from django.urls import include, path
 
 urlpatterns = [
+    # Django 内置管理后台入口
     path("admin/", admin.site.urls),
+
+    # 将站点根路径转发给 blogs 应用处理
     path("", include("blogs.urls")),
 ]

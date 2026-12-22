@@ -1,6 +1,26 @@
+# *************************************************************************
+# 文件名称: apps.py
+# 作者: 郑心而 (2025300053)
+# 版本: 1.1
+# 日期: 2026-12-22
+# 功能描述: 声明 blogs 应用的基础配置信息。
+# 主要类:
+#   1. BlogsConfig - Django 应用配置类
+# 修改记录:
+#   2026-12-14 郑心而 1.0 初始化应用配置
+#   2026-12-22 郑心而 1.1 按《软件编程规范总则》补充中文注释
+# *************************************************************************
+
 from django.apps import AppConfig
 
 
 class BlogsConfig(AppConfig):
-    default_auto_field = 'django.db.models.BigAutoField'
-    name = 'blogs'
+    """配置类: BlogsConfig
+    功能描述: 指定 blogs 应用默认主键类型及应用注册名称。
+    """
+
+    # 默认使用 64 位自增整数主键
+    default_auto_field = "django.db.models.BigAutoField"
+
+    # Django 注册的应用目录名
+    name = "blogs"
